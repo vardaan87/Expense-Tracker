@@ -1,0 +1,57 @@
+.authForm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  background-color: #f8fafc;
+  padding: 32px;
+  border-radius: 8px;
+}
+
+.form-container h1 {
+  text-align: center;
+}
+
+.form-container label {
+  font-size: large;
+  margin-bottom: 4px;
+}
+
+.form-container input {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+}
+
+.btn {
+  align-self: center;
+  width: 140px;
+  margin-top: 8px;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #1d4ed8;
+}
+
+.form-text {
+  text-align: center;
+}
+
+.form-text a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: bold;
+}
