@@ -7,17 +7,19 @@
   </head>
   <body>
     <div class="authForm">
-      <form action="/signup" class="form-container">
+      <form onsubmit="handleSignup(event)" class="form-container">
         <h1>SignUp</h1>
         <label for="name">Name</label>
-        <input type="text" id="name" />
+        <input type="text" id="name" name="name" required />
         <label for="email">Email:</label>
-        <input type="text" id="email" />
+        <input type="text" id="email" name="email" required />
         <label for="password">Password:</label>
-        <input type="text" id="password" />
-        <button class="btn">SignUp</button>
+        <input type="text" id="password" name="password" required />
+        <button type="submit" class="btn">SignUp</button>
         <p class="form-text">Existing User - <a href="/">Login</a></p>
       </form>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./script/script.js"></script>
   </body>
 </html>
