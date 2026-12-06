@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const authRoutes = require("./routes/authRoutes.js");
+const expenseRoutes = require("./routes/expenseRoutes.js");
 const sequelize = require("./config/database.js");
 
 const app = express();
@@ -11,7 +12,9 @@ app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+//Routes
 app.use("/user", authRoutes);
+app.use("/expense", expenseRoutes);
 
 const connection = async () => {
   try {
