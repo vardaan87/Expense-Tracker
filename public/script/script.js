@@ -1,7 +1,7 @@
 const handleSignup = async (event) => {
   event.preventDefault();
-  const name = event.target.name.value;
-  const email = event.target.email.value;
+  const name = event.target.name.value.trim();
+  const email = event.target.email.value.trim();
   const password = event.target.password.value;
 
   const user = {
@@ -13,19 +13,21 @@ const handleSignup = async (event) => {
   try {
     const response = await axios.post("/user/signup", user);
     if (response.data.success) {
-      //   alert("SignUp Successfull");
+      alert(response.data.message);
       event.target.reset();
       window.location.href = "/index.html";
+    } else {
+      alert(response.data.message);
     }
   } catch (error) {
-    console.log(error);
+    alert(error.response?.data?.message || "Unable to sign up");
   }
 };
 
-const handelLogin = async (event) => {
+const handleLogin = async (event) => {
   event.preventDefault();
 
-  const email = event.target.email.value;
+  const email = event.target.email.value.trim();
   const password = event.target.password.value;
 
   const user = { email, password };
@@ -35,8 +37,10 @@ const handelLogin = async (event) => {
 
     if (response.data.success) {
       alert(response.data.message);
+    } else {
+      alert(response.data.message);
     }
   } catch (error) {
-    console.error(error.message);
+    alert(error.response?.data?.message || "Unable to log in");
   }
 };
