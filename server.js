@@ -1,8 +1,10 @@
 require("dotenv").config();
 const express = require("express");
-const authRoutes = require("./routes/authRoutes.js");
+const authRoutes = require("./routes/userRoutes.js");
 const expenseRoutes = require("./routes/expenseRoutes.js");
 const sequelize = require("./config/database.js");
+const User = require("./models/userModel.js");
+const Expense = require("./models/expenseModel.js");
 
 const app = express();
 const PORT = 3000;
@@ -11,6 +13,10 @@ const PORT = 3000;
 app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+//Association
+User.hasMany(Expense, { foreignKey: "userId" });
+Expense.belongsTo(User, { foreignKey: "userId" });
 
 //Routes
 app.use("/user", authRoutes);

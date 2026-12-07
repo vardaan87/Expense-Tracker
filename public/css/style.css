@@ -27,6 +27,24 @@ body {
   padding: 20px;
 }
 
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #667eea;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #5265d4;
+}
+
 .form-container {
   background: #ffffff;
   padding: 35px 30px;
@@ -154,6 +172,24 @@ body {
   border-top: 1px solid #e5e7eb;
   color: #444;
   font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.delete-btn {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #dc3545;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  background: #bb2d3b;
 }
 
 /* Responsive */
