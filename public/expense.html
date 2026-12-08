@@ -7,9 +7,17 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <button type="button" class="logout-btn" onclick="handleLogout()">
-      Logout
-    </button>
+    <div class="top-actions">
+      <button type="button" class="upgrade-btn" id="premium-trigger">
+        Upgrade to Premium
+      </button>
+      <span id="premium-badge" class="premium-status-badge" hidden>
+        Premium active
+      </span>
+      <button type="button" class="logout-btn" onclick="handleLogout()">
+        Logout
+      </button>
+    </div>
     <main class="expense-page">
       <form onsubmit="handleExpenseSubmit(event)" class="form-container">
         <h1>Add an Expense</h1>
@@ -46,7 +54,38 @@
         <ul id="expense-list" class="expense-list" aria-live="polite"></ul>
       </form>
     </main>
+    <dialog
+      id="premium-dialog"
+      class="form-container premium-dialog"
+      aria-labelledby="premium-title"
+    >
+      <h2 id="premium-title">Upgrade to Premium</h2>
+      <p class="form-text">One-time payment of INR 1,999.</p>
+      <label for="premium-phone">Mobile number:</label>
+      <input
+        type="tel"
+        id="premium-phone"
+        inputmode="numeric"
+        pattern="[0-9]{10,15}"
+        minlength="10"
+        maxlength="15"
+        placeholder="10-digit mobile number"
+        autocomplete="tel"
+        required
+      />
+      <p id="premium-message" class="form-text" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="premium-pay-button">
+          Continue to payment
+        </button>
+        <button type="button" class="btn btn-secondary" id="premium-close">
+          Cancel
+        </button>
+      </div>
+    </dialog>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <script src="./script/script.js"></script>
+    <script src="./script/cashfree.js"></script>
   </body>
 </html>

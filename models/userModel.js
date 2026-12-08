@@ -13,6 +13,7 @@ const User = sequelize.define(
       unique: true,
     },
     password: { type: DataTypes.STRING(100), allowNull: false },
+    isPremium: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   { timestamps: true },
 );

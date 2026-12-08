@@ -27,10 +27,18 @@ body {
   padding: 20px;
 }
 
-.logout-btn {
+.top-actions {
   position: fixed;
   top: 20px;
   right: 20px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout-btn,
+.upgrade-btn {
   padding: 10px 16px;
   border: none;
   border-radius: 7px;
@@ -41,7 +49,8 @@ body {
   cursor: pointer;
 }
 
-.logout-btn:hover {
+.logout-btn:hover,
+.upgrade-btn:hover {
   background: #5265d4;
 }
 
@@ -52,6 +61,70 @@ body {
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
+}
+
+.form-container[hidden] {
+  display: none;
+}
+
+.premium-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: 440px;
+  margin: auto;
+  border: 0;
+}
+
+dialog.premium-dialog:not([open]) {
+  display: none;
+}
+
+dialog.premium-dialog[open] {
+  display: flex;
+}
+
+.premium-dialog h2 {
+  margin-bottom: 12px;
+  color: #333;
+  font-size: 22px;
+  text-align: center;
+}
+
+#premium-message:empty {
+  display: none;
+}
+
+.premium-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.premium-status-badge {
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #e8f7ed;
+  color: #18743a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dialog-actions .btn {
+  flex: 1;
+}
+
+.btn-secondary {
+  background: #6b7280;
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+}
+
+.top-actions [hidden] {
+  display: none;
 }
 
 .form-container h1 {
