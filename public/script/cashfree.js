@@ -10,7 +10,7 @@ const getAuthHeaders = () => ({
   authorization: localStorage.getItem("token"),
 });
 
-const loadPremiumStatus = async () => {
+const loadPremiumStatus = async (notifyLeaderboard = false) => {
   const token = localStorage.getItem("token");
   if (!token) {
     return false;
@@ -24,6 +24,9 @@ const loadPremiumStatus = async () => {
     if (response.data.isPremium) {
       premiumTrigger.hidden = true;
       premiumBadge.hidden = false;
+      if (notifyLeaderboard) {
+        window.dispatchEvent(new Event("premium-status-changed"));
+      }
       if (premiumDialog.open) {
         premiumDialog.close();
       }
@@ -62,7 +65,7 @@ const checkReturnedPayment = async (orderId) => {
     premiumMessage.textContent = response.data.premiumActivated
       ? "Payment successful. Premium is now active."
       : `Payment status: ${response.data.status}. Premium activates after successful payment.`;
-    await loadPremiumStatus();
+    await loadPremiumStatus(response.data.premiumActivated);
   } catch (error) {
     console.error("Could not verify the payment:", error);
     premiumMessage.textContent =

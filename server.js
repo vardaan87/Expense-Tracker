@@ -3,6 +3,7 @@ const express = require("express");
 const authRoutes = require("./routes/userRoutes.js");
 const expenseRoutes = require("./routes/expenseRoutes.js");
 const paymentRoutes = require("./routes/paymentRoutes.js");
+const premiumRoutes = require("./routes/premiumRoutes.js");
 const sequelize = require("./config/database.js");
 const User = require("./models/userModel.js");
 const Expense = require("./models/expenseModel.js");
@@ -27,6 +28,7 @@ PaymentOrder.belongsTo(User, { foreignKey: "userId" });
 app.use("/user", authRoutes);
 app.use("/expense", expenseRoutes);
 app.use("/payment", paymentRoutes);
+app.use("/premium", premiumRoutes);
 
 const connection = async () => {
   try {

@@ -15,6 +15,10 @@ body {
   justify-content: center;
 }
 
+.expense-body {
+  align-items: flex-start;
+}
+
 .authForm {
   width: 100%;
   max-width: 420px;
@@ -25,6 +29,89 @@ body {
   width: 100%;
   max-width: 520px;
   padding: 20px;
+}
+
+.expense-page.expense-layout {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  align-items: start;
+  gap: 20px;
+  padding: 92px 20px 30px;
+}
+
+.expense-column {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+}
+
+.expense-column .form-container,
+.leaderboard-panel {
+  min-width: 0;
+}
+
+.expenses-panel h2,
+.leaderboard-panel h2 {
+  margin-bottom: 12px;
+  color: #333;
+  font-size: 22px;
+}
+
+.expense-list-header,
+.expense-item {
+  display: grid;
+  grid-template-columns:
+    34px minmax(64px, 0.8fr) minmax(90px, 1.8fr) minmax(78px, auto)
+    64px;
+  align-items: start;
+  gap: 8px;
+}
+
+.expense-list-header {
+  padding: 10px 0;
+  border-bottom: 2px solid #e5e7eb;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.expense-list-header > :nth-child(4),
+.expense-item > :nth-child(4) {
+  position: relative;
+  left: -4px;
+}
+
+.leaderboard-list {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.leaderboard-list li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+  color: #444;
+}
+
+.leaderboard-rank {
+  color: #667eea;
+  font-weight: 700;
+}
+
+.leaderboard-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-total {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .top-actions {
@@ -237,18 +324,29 @@ dialog.premium-dialog[open] {
 
 .expense-list {
   list-style: none;
-  margin-top: 16px;
+  margin-top: 4px;
 }
 
-.expense-list li {
+.expense-item {
   padding: 12px 0;
   border-top: 1px solid #e5e7eb;
   color: #444;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  font-size: 13px;
+}
+
+.expense-cell {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.expense-number,
+.expense-amount {
+  font-weight: 600;
+}
+
+.expense-item .delete-btn {
+  padding: 6px 8px;
+  font-size: 12px;
 }
 
 .delete-btn {
@@ -269,5 +367,35 @@ dialog.premium-dialog[open] {
 @media (max-width: 480px) {
   .form-container {
     padding: 28px 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .expense-page.expense-layout {
+    max-width: 560px;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .expense-list-header,
+  .expense-item {
+    grid-template-columns: 26px 52px minmax(60px, 1fr) 74px 54px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .expense-list-header {
+    font-size: 10px;
+  }
+
+  .expense-list-header > :nth-child(4),
+  .expense-item > :nth-child(4) {
+    left: -3px;
+  }
+
+  .expense-item .delete-btn {
+    padding: 6px 4px;
+    font-size: 10px;
   }
 }

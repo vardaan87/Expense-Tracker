@@ -74,6 +74,7 @@ const handleExpenseSubmit = async (event) => {
       message.textContent = "Expense saved to the database.";
       event.target.reset();
       await loadExpenses();
+      window.dispatchEvent(new Event("expense-data-changed"));
     } else {
       message.textContent = response.data.message;
     }
@@ -84,24 +85,39 @@ const handleExpenseSubmit = async (event) => {
   }
 };
 
-const addExpenseItem = (list, expense) => {
+const addExpenseItem = (list, expense, index) => {
   const item = document.createElement("li");
-  const details = document.createElement("span");
-  details.textContent = `${expense.category} - ${expense.description} (${Number(expense.amount).toFixed(2)})`;
+  item.className = "expense-item";
+
+  const number = document.createElement("span");
+  number.className = "expense-cell expense-number";
+  number.textContent = `${index}.`;
+
+  const category = document.createElement("span");
+  category.className = "expense-cell";
+  category.textContent = expense.category;
+
+  const description = document.createElement("span");
+  description.className = "expense-cell expense-description";
+  description.textContent = expense.description;
+
+  const amount = document.createElement("span");
+  amount.className = "expense-cell expense-amount";
+  amount.textContent = `INR ${Number(expense.amount).toFixed(2)}`;
 
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
   deleteButton.className = "delete-btn";
   deleteButton.textContent = "Delete";
   deleteButton.addEventListener("click", () => {
-    handleDeleteExpense(expense.id, item);
+    handleDeleteExpense(expense.id);
   });
 
-  item.append(details, deleteButton);
+  item.append(number, category, description, amount, deleteButton);
   list.append(item);
 };
 
-const handleDeleteExpense = async (expenseId, item) => {
+const handleDeleteExpense = async (expenseId) => {
   if (!window.confirm("Delete this expense?")) {
     return;
   }
@@ -115,8 +131,9 @@ const handleDeleteExpense = async (expenseId, item) => {
     });
 
     if (response.data.success) {
-      item.remove();
       message.textContent = "Expense deleted.";
+      await loadExpenses();
+      window.dispatchEvent(new Event("expense-data-changed"));
     } else {
       message.textContent = response.data.message;
     }
@@ -141,8 +158,8 @@ const loadExpenses = async () => {
     const expenses = response.data.expenses;
     list.textContent = "";
 
-    expenses.forEach((expense) => {
-      addExpenseItem(list, expense);
+    expenses.forEach((expense, index) => {
+      addExpenseItem(list, expense, index + 1);
     });
   } catch (error) {
     console.error("Could not load expenses:", error);

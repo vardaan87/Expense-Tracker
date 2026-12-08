@@ -6,7 +6,7 @@
     <title>Add an Expense | Expense Tracker</title>
     <link rel="stylesheet" href="./css/style.css" />
   </head>
-  <body>
+  <body class="expense-body">
     <div class="top-actions">
       <button type="button" class="upgrade-btn" id="premium-trigger">
         Upgrade to Premium
@@ -18,41 +18,62 @@
         Logout
       </button>
     </div>
-    <main class="expense-page">
-      <form onsubmit="handleExpenseSubmit(event)" class="form-container">
-        <h1>Add an Expense</h1>
-        <label for="amount">Amount:</label>
-        <input
-          type="number"
-          id="amount"
-          name="amount"
-          min="0"
-          placeholder="0.00"
-          required
-        />
-        <label for="description">Description:</label>
-        <textarea
-          id="description"
-          name="description"
-          rows="3"
-          placeholder="What was this expense for?"
-          required
-        ></textarea>
-        <label for="category">Category:</label>
-        <select id="category" name="category" required>
-          <option value="" disabled selected>Select a category</option>
-          <option value="Food">Food</option>
-          <option value="Petrol">Petrol</option>
-          <option value="Salary">Salary</option>
-          <option value="Bills">Bills</option>
-          <option value="Shopping">Shopping</option>
-          <option value="Travel">Travel</option>
-          <option value="Other">Other</option>
-        </select>
-        <button type="submit" class="btn">Add Expense</button>
-        <p id="expense-message" class="form-text" aria-live="polite"></p>
-        <ul id="expense-list" class="expense-list" aria-live="polite"></ul>
-      </form>
+    <main class="expense-page expense-layout">
+      <div class="expense-column">
+        <form onsubmit="handleExpenseSubmit(event)" class="form-container">
+          <h1>Add an Expense</h1>
+          <label for="amount">Amount:</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            min="0"
+            placeholder="0.00"
+            required
+          />
+          <label for="description">Description:</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            placeholder="What was this expense for?"
+            required
+          ></textarea>
+          <label for="category">Category:</label>
+          <select id="category" name="category" required>
+            <option value="" disabled selected>Select a category</option>
+            <option value="Food">Food</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Salary">Salary</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Travel">Travel</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="submit" class="btn">Add Expense</button>
+          <p id="expense-message" class="form-text" aria-live="polite"></p>
+        </form>
+
+        <section class="form-container expenses-panel">
+          <h2>My Expenses</h2>
+          <div class="expense-list-header" aria-hidden="true">
+            <span>No.</span>
+            <span>Category</span>
+            <span>Description</span>
+            <span>Amount</span>
+            <span>Action</span>
+          </div>
+          <ol id="expense-list" class="expense-list" aria-live="polite"></ol>
+        </section>
+      </div>
+
+      <aside class="form-container leaderboard-panel">
+        <h2>Expense Leaderboard</h2>
+        <p id="leaderboard-message" class="form-text" aria-live="polite">
+          Loading leaderboard...
+        </p>
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+      </aside>
     </main>
     <dialog
       id="premium-dialog"
@@ -87,5 +108,6 @@
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <script src="./script/script.js"></script>
     <script src="./script/cashfree.js"></script>
+    <script src="./script/leaderboard.js"></script>
   </body>
 </html>
