@@ -154,76 +154,42 @@ const initializeCategorySuggestions = () => {
     return;
   }
 
-  let timeout;
-  let requestId = 0;
-  let suggestedCategory = null;
-
-  descriptionInput.addEventListener("input", () => {
-    requestId += 1;
-    const activeRequestId = requestId;
-    clearTimeout(timeout);
-
-    if (categoryInput.value === suggestedCategory) {
-      categoryInput.value = "";
-    }
-    suggestedCategory = null;
-    status.textContent = "";
-
+  descriptionInput.addEventListener("change", async () => {
     const description = descriptionInput.value.trim();
     if (!description) {
+      status.textContent = "";
       return;
     }
 
-    timeout = setTimeout(async () => {
-      status.textContent = "Getting an AI category suggestion...";
+    status.textContent = "Getting an AI category suggestion...";
 
-      try {
-        const token = localStorage.getItem("token");
-        const response = await axios.post(
-          "/expense/suggest-category",
-          { description },
-          { headers: { authorization: token } },
-        );
+    try {
+      const token = localStorage.getItem("token");
+      const response = await axios.post(
+        "/expense/suggest-category",
+        { description },
+        { headers: { authorization: token } },
+      );
 
-        if (
-          activeRequestId !== requestId ||
-          descriptionInput.value.trim() !== description
-        ) {
-          return;
-        }
-
-        const category = response.data.category;
-        const categoryExists = Array.from(categoryInput.options).some(
-          (option) => option.value === category,
-        );
-        if (!categoryExists) {
-          throw new Error("AI returned an unsupported expense category");
-        }
-
-        if (!categoryInput.value) {
-          categoryInput.value = category;
-          suggestedCategory = category;
-          status.textContent = `AI suggestion: ${category}. You can change it.`;
-        } else {
-          status.textContent = `AI suggestion: ${category}. Your selection was kept.`;
-        }
-      } catch (error) {
-        if (activeRequestId !== requestId) {
-          return;
-        }
-
-        console.error("Could not suggest an expense category:", error);
-        status.textContent =
-          error.response?.data?.message ||
-          "AI suggestion unavailable. Choose a category manually.";
+      if (descriptionInput.value.trim() !== description) {
+        return;
       }
-    }, 500);
+
+      categoryInput.value = response.data.category;
+      status.textContent = `AI suggestion: ${response.data.category}. You can change it.`;
+    } catch (error) {
+      if (descriptionInput.value.trim() !== description) {
+        return;
+      }
+
+      console.error("Could not suggest an expense category:", error);
+      status.textContent =
+        error.response?.data?.message ||
+        "AI suggestion unavailable. Choose a category manually.";
+    }
   });
 
   form.addEventListener("reset", () => {
-    requestId += 1;
-    clearTimeout(timeout);
-    suggestedCategory = null;
     status.textContent = "";
   });
 };
