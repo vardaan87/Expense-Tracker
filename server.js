@@ -36,17 +36,6 @@ const connection = async () => {
     console.log("MySQL connection established.");
 
     await sequelize.sync();
-    const queryInterface = sequelize.getQueryInterface();
-    const userColumns = await queryInterface.describeTable(User.getTableName());
-
-    if (!userColumns.isPremium) {
-      await queryInterface.addColumn(User.getTableName(), "isPremium", {
-        type: User.rawAttributes.isPremium.type,
-        allowNull: false,
-        defaultValue: false,
-      });
-    }
-
     console.log("Database tables are ready.");
 
     app.listen(PORT, () => {

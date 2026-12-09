@@ -1,35 +1,16 @@
-const sequelize = require("../config/database");
-const Expense = require("../models/expenseModel");
 const User = require("../models/userModel");
 
 const getLeaderboard = async (req, res) => {
   try {
-    const [users, expenseTotals] = await Promise.all([
-      User.findAll({
-        attributes: ["id", "name"],
-        raw: true,
-      }),
-      Expense.findAll({
-        attributes: [
-          "userId",
-          [sequelize.fn("SUM", sequelize.col("amount")), "totalExpense"],
-        ],
-        group: ["userId"],
-        raw: true,
-      }),
-    ]);
-
-    const totalsByUserId = new Map(
-      expenseTotals.map(({ userId, totalExpense }) => [
-        String(userId),
-        Number(totalExpense),
-      ]),
-    );
+    const users = await User.findAll({
+      attributes: ["name", "totalExpense"],
+      raw: true,
+    });
 
     const leaderboard = users
-      .map(({ id, name }) => ({
+      .map(({ name, totalExpense }) => ({
         name,
-        totalExpense: totalsByUserId.get(String(id)) || 0,
+        totalExpense: Number(totalExpense),
       }))
       .sort(
         (a, b) =>
