@@ -6,14 +6,6 @@ const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET_KEY, { expiresIn: "1d" });
 };
 
-const authCookieOptions = {
-  httpOnly: true,
-  sameSite: "lax",
-  secure: process.env.NODE_ENV === "production",
-  path: "/",
-  maxAge: 24 * 60 * 60 * 1000,
-};
-
 const login = async (req, res) => {
   const { email, password } = req.body;
 

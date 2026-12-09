@@ -280,6 +280,13 @@ dialog.premium-dialog[open] {
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
 }
 
+.category-suggestion-status {
+  min-height: 18px;
+  margin: -12px 0 16px;
+  color: #666;
+  font-size: 13px;
+}
+
 .form-container input:focus {
   border-color: #667eea;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);

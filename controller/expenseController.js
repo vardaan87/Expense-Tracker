@@ -2,6 +2,37 @@ const jwt = require("jsonwebtoken");
 const sequelize = require("../config/database");
 const Expense = require("../models/expenseModel");
 const User = require("../models/userModel");
+const suggestCategoryWithAI = require("../services/geminiServices");
+
+const suggestCategory = async (req, res) => {
+  const { description } = req.body;
+
+  if (
+    typeof description !== "string" ||
+    description.trim().length === 0 ||
+    description.length > 500
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Description must be between 1 and 500 characters",
+    });
+  }
+
+  try {
+    const category = await suggestCategoryWithAI(description.trim());
+    return res.status(200).json({ success: true, category });
+  } catch (error) {
+    console.error("Could not suggest an expense category:", error);
+    const statusCode = error.statusCode === 503 ? 503 : 502;
+    return res.status(statusCode).json({
+      success: false,
+      message:
+        statusCode === 503
+          ? "Gemini category suggestions are not configured"
+          : "Could not suggest a category. Please choose one manually.",
+    });
+  }
+};
 
 const addExpense = async (req, res) => {
   try {
@@ -107,4 +138,9 @@ const deleteExpense = async (req, res) => {
   }
 };
 
-module.exports = { addExpense, getAllExpenses, deleteExpense };
+module.exports = {
+  addExpense,
+  getAllExpenses,
+  deleteExpense,
+  suggestCategory,
+};

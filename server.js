@@ -8,6 +8,7 @@ const sequelize = require("./config/database.js");
 const User = require("./models/userModel.js");
 const Expense = require("./models/expenseModel.js");
 const PaymentOrder = require("./models/paymentOrderModel.js");
+const main = require("./services/geminiServices.js");
 
 const app = express();
 const PORT = 3000;
