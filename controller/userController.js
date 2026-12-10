@@ -1,6 +1,7 @@
 const User = require("../models/userModel");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const getBrevoClient = require("../utils/brevo");
 
 const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET_KEY, { expiresIn: "1d" });
@@ -62,4 +63,45 @@ const signUp = async (req, res) => {
   }
 };
 
-module.exports = { login, signUp };
+const forgotPassword = async (req, res) => {
+  const email = req.body.email;
+
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  if (!senderEmail || !process.env.BREVO_API_KEY) {
+    return res.status(503).json({
+      success: false,
+      message: "Email service is not configured.",
+    });
+  }
+
+  try {
+    const user = await User.findOne({ where: { email } });
+
+    if (user) {
+      const brevo = getBrevoClient();
+      await brevo.transactionalEmails.sendTransacEmail({
+        sender: {
+          name: process.env.BREVO_SENDER_NAME || "Expense Tracker",
+          email: senderEmail,
+        },
+        to: [{ email }],
+        subject: "Expense Tracker password reset",
+        textContent:
+          "This is a test email from Expense Tracker. No password has been changed.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "If an account exists for that email, a message will be sent.",
+    });
+  } catch (error) {
+    console.error("Forgot-password request failed:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to process the request.",
+    });
+  }
+};
+
+module.exports = { login, signUp, forgotPassword };
