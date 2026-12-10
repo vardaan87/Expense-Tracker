@@ -21,6 +21,7 @@ const Expense = sequelize.define("Expense", {
     ),
     allowNull: false,
   },
+  note: { type: DataTypes.STRING, allowNull: true },
 });
 
 module.exports = Expense;

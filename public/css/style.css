@@ -412,11 +412,27 @@ dialog.premium-dialog[open] {
 .expense-pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
+  flex-wrap: wrap;
   margin-top: 16px;
   color: #555;
   font-size: 13px;
+}
+
+.expense-pagination label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+
+.expense-pagination select {
+  padding: 6px;
+  border: 1px solid #c5c9d6;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
 }
 
 .expense-pagination button {
@@ -448,6 +464,13 @@ dialog.premium-dialog[open] {
 .expense-number,
 .expense-amount {
   font-weight: 600;
+}
+
+.expense-note {
+  display: block;
+  margin-top: 4px;
+  color: #777;
+  font-size: 11px;
 }
 
 .expense-item .delete-btn {

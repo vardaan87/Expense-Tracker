@@ -4,7 +4,8 @@ const Expense = require("../models/expenseModel");
 const User = require("../models/userModel");
 const suggestCategoryWithAI = require("../services/geminiServices");
 
-const EXPENSES_PER_PAGE = 10;
+const EXPENSE_PAGE_SIZES = [5, 10, 20, 30, 40];
+const DEFAULT_EXPENSE_PAGE_SIZE = 10;
 
 const suggestCategory = async (req, res) => {
   const { description } = req.body;
@@ -38,12 +39,18 @@ const suggestCategory = async (req, res) => {
 
 const addExpense = async (req, res) => {
   try {
-    const { amount, description, category } = req.body;
+    const { amount, description, category, note } = req.body;
 
     if (!amount || !description || !category) {
       return res.status(400).json({
         success: false,
         message: "Amount, description, and category are required",
+      });
+    }
+    if (note != null && (typeof note !== "string" || note.length > 255)) {
+      return res.status(400).json({
+        success: false,
+        message: "Note must be 255 characters or fewer",
       });
     }
 
@@ -54,6 +61,7 @@ const addExpense = async (req, res) => {
       amount,
       description,
       category,
+      note: typeof note === "string" && note.trim() ? note.trim() : null,
       userId,
     };
 
@@ -76,39 +84,55 @@ const getAllExpenses = async (req, res) => {
     const decoded = req.user;
     const userId = decoded.id;
 
-    if (req.query.page !== undefined) {
-      const requestedPage = Number(req.query.page);
+    if (req.query.page !== undefined || req.query.pageSize !== undefined) {
+      const pageValue = req.query.page === undefined ? "1" : req.query.page;
+      const pageSizeValue = req.query.pageSize;
+      const requestedPage =
+        typeof pageValue === "string" && /^\d+$/.test(pageValue)
+          ? Number(pageValue)
+          : NaN;
+      const pageSize =
+        pageSizeValue === undefined
+          ? DEFAULT_EXPENSE_PAGE_SIZE
+          : typeof pageSizeValue === "string" &&
+              /^\d+$/.test(pageSizeValue)
+            ? Number(pageSizeValue)
+            : NaN;
+
       if (!Number.isSafeInteger(requestedPage) || requestedPage < 1) {
         return res.status(400).json({
           success: false,
           message: "Page must be a positive integer",
         });
       }
+      if (!EXPENSE_PAGE_SIZES.includes(pageSize)) {
+        return res.status(400).json({
+          success: false,
+          message: `Page size must be one of ${EXPENSE_PAGE_SIZES.join(", ")}`,
+        });
+      }
 
-      const { count, rows } = await Expense.findAndCountAll({
+      const count = await Expense.count({
         where: { userId },
-        order: [["createdAt", "DESC"]],
-        limit: EXPENSES_PER_PAGE,
-        offset: (requestedPage - 1) * EXPENSES_PER_PAGE,
       });
-      const totalPages = Math.ceil(count / EXPENSES_PER_PAGE);
+      const totalPages = Math.ceil(count / pageSize);
       const page = Math.min(requestedPage, Math.max(totalPages, 1));
-      const expenses =
-        page === requestedPage
-          ? rows
-          : await Expense.findAll({
-              where: { userId },
-              order: [["createdAt", "DESC"]],
-              limit: EXPENSES_PER_PAGE,
-              offset: (page - 1) * EXPENSES_PER_PAGE,
-            });
+      const expenses = await Expense.findAll({
+        where: { userId },
+        order: [
+          ["createdAt", "DESC"],
+          ["id", "DESC"],
+        ],
+        limit: pageSize,
+        offset: (page - 1) * pageSize,
+      });
 
       return res.status(200).json({
         success: true,
         expenses,
         pagination: {
           page,
-          pageSize: EXPENSES_PER_PAGE,
+          pageSize,
           totalExpenses: count,
           totalPages,
         },
@@ -117,7 +141,10 @@ const getAllExpenses = async (req, res) => {
 
     const expenses = await Expense.findAll({
       where: { userId },
-      order: [["createdAt", "DESC"]],
+      order: [
+        ["createdAt", "DESC"],
+        ["id", "DESC"],
+      ],
     });
 
     return res.status(200).json({ success: true, expenses });

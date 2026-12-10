@@ -1,4 +1,8 @@
 let currentExpensePage = 1;
+let expensePageSize = 10;
+let latestExpenseRequest = 0;
+const EXPENSE_PAGE_SIZES = [5, 10, 20, 30, 40];
+const EXPENSE_PAGE_SIZE_STORAGE_KEY = "expensePageSize";
 
 const handleLogout = () => {
   localStorage.removeItem("token");
@@ -11,6 +15,7 @@ const handleExpenseSubmit = async (event) => {
   const expense = {
     amount: Number(event.target.amount.value),
     description: event.target.description.value,
+    note: event.target.note.value,
     category: event.target.category.value,
   };
   const message = document.getElementById("expense-message");
@@ -50,7 +55,13 @@ const addExpenseItem = (list, expense, index) => {
 
   const description = document.createElement("span");
   description.className = "expense-cell expense-description";
-  description.textContent = expense.description;
+  description.append(document.createTextNode(expense.description));
+  if (expense.note) {
+    const note = document.createElement("small");
+    note.className = "expense-note";
+    note.textContent = expense.note;
+    description.append(note);
+  }
 
   const amount = document.createElement("span");
   amount.className = "expense-cell expense-amount";
@@ -151,13 +162,19 @@ const loadExpenses = async (page = currentExpensePage) => {
   const pageStatus = document.getElementById("expense-page-status");
   const previousButton = document.getElementById("expense-previous-page");
   const nextButton = document.getElementById("expense-next-page");
+  const requestId = ++latestExpenseRequest;
 
   try {
     const token = localStorage.getItem("token");
 
-    const response = await axios.get(`/expense?page=${page}`, {
-      headers: { authorization: token },
-    });
+    const response = await axios.get(
+      `/expense?page=${page}&pageSize=${expensePageSize}`,
+      { headers: { authorization: token } },
+    );
+
+    if (requestId !== latestExpenseRequest) {
+      return;
+    }
 
     const expenses = response.data.expenses;
     const pagination = response.data.pagination;
@@ -176,6 +193,10 @@ const loadExpenses = async (page = currentExpensePage) => {
     previousButton.disabled = pagination.page <= 1;
     nextButton.disabled = pagination.page >= pagination.totalPages;
   } catch (error) {
+    if (requestId !== latestExpenseRequest) {
+      return;
+    }
+
     console.error("Could not load expenses:", error);
     message.textContent =
       error.response?.data?.message || "Could not load expenses.";
@@ -186,6 +207,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeCategorySuggestions();
 
   if (document.getElementById("expense-list")) {
+    const pageSizeSelect = document.getElementById("expense-page-size");
+    const savedPageSize = Number(
+      localStorage.getItem(EXPENSE_PAGE_SIZE_STORAGE_KEY),
+    );
+    expensePageSize = EXPENSE_PAGE_SIZES.includes(savedPageSize)
+      ? savedPageSize
+      : 10;
+    pageSizeSelect.value = String(expensePageSize);
+    pageSizeSelect.addEventListener("change", () => {
+      const selectedPageSize = Number(pageSizeSelect.value);
+      if (!EXPENSE_PAGE_SIZES.includes(selectedPageSize)) {
+        pageSizeSelect.value = String(expensePageSize);
+        return;
+      }
+
+      expensePageSize = selectedPageSize;
+      localStorage.setItem(
+        EXPENSE_PAGE_SIZE_STORAGE_KEY,
+        String(expensePageSize),
+      );
+      loadExpenses(1);
+    });
     document
       .getElementById("expense-previous-page")
       .addEventListener("click", () => loadExpenses(currentExpensePage - 1));
