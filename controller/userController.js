@@ -1,4 +1,5 @@
 const User = require("../models/userModel");
+const ForgotPasswordRequest = require("../models/forgotPasswordRequestModel");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const getBrevoClient = require("../utils/brevo");
@@ -78,6 +79,12 @@ const forgotPassword = async (req, res) => {
     const user = await User.findOne({ where: { email } });
 
     if (user) {
+      const resetRequest = await ForgotPasswordRequest.create({
+        userId: user.id,
+      });
+      const appUrl = "http://localhost:3000";
+      const resetUrl = `${appUrl}/password/resetpassword/${resetRequest.id}`;
+
       const brevo = getBrevoClient();
       await brevo.transactionalEmails.sendTransacEmail({
         sender: {
@@ -86,8 +93,8 @@ const forgotPassword = async (req, res) => {
         },
         to: [{ email }],
         subject: "Expense Tracker password reset",
-        textContent:
-          "This is a test email from Expense Tracker. No password has been changed.",
+        textContent: `Use this link to reset your password: ${resetUrl}`,
+        htmlContent: `<p>Use this link to reset your password:</p><p><a href="${resetUrl}">Reset password</a></p>`,
       });
     }
 
