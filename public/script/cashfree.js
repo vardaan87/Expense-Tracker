@@ -6,6 +6,12 @@ const premiumTrigger = document.getElementById("premium-trigger");
 const premiumDialog = document.getElementById("premium-dialog");
 const premiumCloseButton = document.getElementById("premium-close");
 
+const publishPremiumStatus = (isPremium) => {
+  window.dispatchEvent(
+    new CustomEvent("premium-status-loaded", { detail: isPremium }),
+  );
+};
+
 const getAuthHeaders = () => ({
   authorization: localStorage.getItem("token"),
 });
@@ -13,6 +19,7 @@ const getAuthHeaders = () => ({
 const loadPremiumStatus = async (notifyLeaderboard = false) => {
   const token = localStorage.getItem("token");
   if (!token) {
+    publishPremiumStatus(false);
     return false;
   }
 
@@ -27,6 +34,7 @@ const loadPremiumStatus = async (notifyLeaderboard = false) => {
       if (notifyLeaderboard) {
         window.dispatchEvent(new Event("premium-status-changed"));
       }
+      publishPremiumStatus(true);
       if (premiumDialog.open) {
         premiumDialog.close();
       }
@@ -35,11 +43,13 @@ const loadPremiumStatus = async (notifyLeaderboard = false) => {
 
     premiumTrigger.hidden = false;
     premiumBadge.hidden = true;
+    publishPremiumStatus(false);
     return false;
   } catch (error) {
     console.error("Could not load Premium status:", error);
     premiumMessage.textContent =
       error.response?.data?.message || "Could not load Premium status.";
+    publishPremiumStatus(false);
     return false;
   }
 };

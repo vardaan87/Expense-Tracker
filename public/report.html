@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Income &amp; Expense Report | Expense Tracker</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="expense-body">
+    <div class="top-actions">
+      <a class="upgrade-btn" href="./expense.html">Expenses</a>
+      <button type="button" class="upgrade-btn" id="premium-trigger">
+        Upgrade to Premium
+      </button>
+      <span id="premium-badge" class="premium-status-badge" hidden>
+        Premium active
+      </span>
+      <button
+        type="button"
+        class="logout-btn"
+        id="report-logout-button"
+      >
+        Logout
+      </button>
+    </div>
+
+    <main class="expense-page financial-report-page">
+      <section
+        class="form-container financial-report-panel"
+        aria-labelledby="financial-report-title"
+      >
+        <div class="financial-report-heading">
+          <div>
+            <p class="report-eyebrow">PREMIUM FEATURE</p>
+            <h1 id="financial-report-title">Income &amp; Expense Report</h1>
+            <p class="report-description">
+              Review your finances by day, week, month, or all time.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="report-download-btn"
+            id="report-download"
+            aria-label="Download report as PDF"
+            title="Download report as PDF"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 19h14" />
+            </svg>
+          </button>
+        </div>
+
+        <p
+          class="report-download-status"
+          id="report-download-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+        <p
+          class="report-download-status"
+          id="report-data-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <div
+          class="report-access-message"
+          id="report-access-message"
+          role="status"
+          aria-live="polite"
+        >
+          <p id="report-access-text">Checking Premium access...</p>
+          <button
+            type="button"
+            class="report-upgrade-btn"
+            id="report-upgrade-button"
+            hidden
+          >
+            Upgrade to Premium
+          </button>
+        </div>
+
+        <div class="financial-report-content" id="financial-report-content" hidden>
+          <div class="report-controls">
+            <div class="report-filters" role="group" aria-label="Filter report period">
+              <button type="button" class="report-filter is-selected" data-period="all" aria-pressed="true">
+                All time
+              </button>
+              <button type="button" class="report-filter" data-period="daily" aria-pressed="false">
+                Daily
+              </button>
+              <button type="button" class="report-filter" data-period="weekly" aria-pressed="false">
+                Weekly
+              </button>
+              <button type="button" class="report-filter" data-period="monthly" aria-pressed="false">
+                Monthly
+              </button>
+            </div>
+            <p class="report-period-label" id="report-period-label">All time</p>
+          </div>
+
+          <div class="report-summary" aria-label="Totals for selected period">
+            <div class="report-summary-card income-summary">
+              <span>Total income</span>
+              <strong id="report-total-income">INR 0.00</strong>
+            </div>
+            <div class="report-summary-card expense-summary">
+              <span>Total expenses</span>
+              <strong id="report-total-expenses">INR 0.00</strong>
+            </div>
+            <div class="report-summary-card savings-summary">
+              <span>Net savings</span>
+              <strong id="report-total-savings">INR 0.00</strong>
+            </div>
+          </div>
+
+          <div class="report-table-wrap">
+            <table class="financial-report-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="report-number">Income</th>
+                  <th scope="col" class="report-number">Expense</th>
+                </tr>
+              </thead>
+              <tbody id="financial-report-rows"></tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="3" scope="row">Period totals</th>
+                  <td id="report-table-income" class="report-number">INR 0.00</td>
+                  <td id="report-table-expenses" class="report-number">INR 0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="report-empty-message" id="report-empty-message" hidden>
+            No transactions found for this period.
+          </p>
+          <p class="report-data-note">
+            Income entries will appear here when income tracking is connected.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      id="premium-dialog"
+      class="form-container premium-dialog"
+      aria-labelledby="premium-title"
+    >
+      <h2 id="premium-title">Upgrade to Premium</h2>
+      <p class="form-text">One-time payment of INR 1,999.</p>
+      <label for="premium-phone">Mobile number:</label>
+      <input
+        type="tel"
+        id="premium-phone"
+        inputmode="numeric"
+        pattern="[0-9]{10,15}"
+        minlength="10"
+        maxlength="15"
+        placeholder="10-digit mobile number"
+        autocomplete="tel"
+        required
+      />
+      <p id="premium-message" class="form-text" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="premium-pay-button">
+          Continue to payment
+        </button>
+        <button type="button" class="btn btn-secondary" id="premium-close">
+          Cancel
+        </button>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="./script/financial-report.js"></script>
+    <script src="./script/cashfree.js"></script>
+  </body>
+</html>

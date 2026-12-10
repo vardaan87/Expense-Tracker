@@ -31,6 +31,11 @@ body {
   padding: 20px;
 }
 
+.financial-report-page {
+  max-width: 1120px;
+  padding: 92px 20px 30px;
+}
+
 .expense-page.expense-layout {
   width: 100%;
   max-width: 1120px;
@@ -139,6 +144,10 @@ body {
 .logout-btn:hover,
 .upgrade-btn:hover {
   background: #5265d4;
+}
+
+.top-actions a {
+  text-decoration: none;
 }
 
 .form-container {
@@ -436,10 +445,283 @@ dialog.premium-dialog[open] {
   background: #bb2d3b;
 }
 
+.financial-report-panel {
+  grid-column: 1 / -1;
+  gap: 20px;
+  min-width: 0;
+}
+
+.financial-report-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.report-eyebrow {
+  margin-bottom: 6px;
+  color: #158b91;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.financial-report-heading h2 {
+  color: #263648;
+  font-size: 24px;
+}
+
+.report-description {
+  margin-top: 6px;
+  color: #667085;
+  font-size: 14px;
+}
+
+.report-download-status {
+  color: #c04c54;
+  font-size: 13px;
+}
+
+.report-download-btn {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #438e89;
+  box-shadow: 0 5px 14px rgba(32, 75, 74, 0.25);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.report-download-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.report-download-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #337672;
+}
+
+.report-download-btn:disabled {
+  background: #aab8b7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.report-access-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #d5e9e7;
+  border-radius: 10px;
+  background: #f0f8f7;
+  color: #395c5a;
+  font-size: 14px;
+}
+
+.report-access-message[hidden] {
+  display: none;
+}
+
+.report-upgrade-btn {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #438e89;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-upgrade-btn:hover {
+  background: #337672;
+}
+
+.financial-report-content {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.financial-report-content[hidden] {
+  display: none;
+}
+
+.report-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #eef4f4;
+}
+
+.report-filter {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #50616a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-filter.is-selected {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.12);
+  color: #148b92;
+}
+
+.report-period-label {
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.report-summary-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e4e9ef;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.report-summary-card span {
+  color: #667085;
+  font-size: 13px;
+}
+
+.report-summary-card strong {
+  font-size: 18px;
+}
+
+.income-summary strong {
+  color: #287c59;
+}
+
+.expense-summary strong {
+  color: #c04c54;
+}
+
+.savings-summary strong {
+  color: #3977a5;
+}
+
+.report-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #d8e3e5;
+  border-radius: 9px;
+}
+
+.financial-report-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  color: #36434a;
+  font-size: 13px;
+}
+
+.financial-report-table th,
+.financial-report-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #d8e3e5;
+  text-align: left;
+}
+
+.financial-report-table thead th {
+  background: #148f98;
+  color: #fff;
+  font-size: 12px;
+}
+
+.financial-report-table tbody tr:nth-child(even) {
+  background: #eef8f7;
+}
+
+.financial-report-table .report-number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.financial-report-table tfoot th,
+.financial-report-table tfoot td {
+  border-bottom: 0;
+  background: #d9f0ed;
+  font-weight: 700;
+}
+
+.financial-report-table tfoot td {
+  color: #287c59;
+}
+
+.report-empty-message,
+.report-data-note {
+  color: #667085;
+  font-size: 13px;
+}
+
+.report-empty-message {
+  text-align: center;
+}
+
 /* Responsive */
 @media (max-width: 480px) {
   .form-container {
     padding: 28px 22px;
+  }
+
+  .financial-report-heading h2 {
+    font-size: 20px;
+  }
+
+  .report-access-message,
+  .report-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .report-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .report-filters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-filter {
+    padding: 9px 6px;
   }
 }
 
@@ -447,6 +729,10 @@ dialog.premium-dialog[open] {
   .expense-page.expense-layout {
     max-width: 560px;
     grid-template-columns: 1fr;
+  }
+
+  .financial-report-page {
+    max-width: 560px;
   }
 }
 
