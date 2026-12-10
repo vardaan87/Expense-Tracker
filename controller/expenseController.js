@@ -4,6 +4,8 @@ const Expense = require("../models/expenseModel");
 const User = require("../models/userModel");
 const suggestCategoryWithAI = require("../services/geminiServices");
 
+const EXPENSES_PER_PAGE = 10;
+
 const suggestCategory = async (req, res) => {
   const { description } = req.body;
 
@@ -73,6 +75,45 @@ const getAllExpenses = async (req, res) => {
   try {
     const decoded = req.user;
     const userId = decoded.id;
+
+    if (req.query.page !== undefined) {
+      const requestedPage = Number(req.query.page);
+      if (!Number.isSafeInteger(requestedPage) || requestedPage < 1) {
+        return res.status(400).json({
+          success: false,
+          message: "Page must be a positive integer",
+        });
+      }
+
+      const { count, rows } = await Expense.findAndCountAll({
+        where: { userId },
+        order: [["createdAt", "DESC"]],
+        limit: EXPENSES_PER_PAGE,
+        offset: (requestedPage - 1) * EXPENSES_PER_PAGE,
+      });
+      const totalPages = Math.ceil(count / EXPENSES_PER_PAGE);
+      const page = Math.min(requestedPage, Math.max(totalPages, 1));
+      const expenses =
+        page === requestedPage
+          ? rows
+          : await Expense.findAll({
+              where: { userId },
+              order: [["createdAt", "DESC"]],
+              limit: EXPENSES_PER_PAGE,
+              offset: (page - 1) * EXPENSES_PER_PAGE,
+            });
+
+      return res.status(200).json({
+        success: true,
+        expenses,
+        pagination: {
+          page,
+          pageSize: EXPENSES_PER_PAGE,
+          totalExpenses: count,
+          totalPages,
+        },
+      });
+    }
 
     const expenses = await Expense.findAll({
       where: { userId },

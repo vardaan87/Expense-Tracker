@@ -1,3 +1,5 @@
+let currentExpensePage = 1;
+
 const handleLogout = () => {
   localStorage.removeItem("token");
   window.location.href = "/";
@@ -22,7 +24,7 @@ const handleExpenseSubmit = async (event) => {
     if (response.data.success) {
       message.textContent = "Expense saved to the database.";
       event.target.reset();
-      await loadExpenses();
+      await loadExpenses(1);
       window.dispatchEvent(new Event("expense-data-changed"));
     } else {
       message.textContent = response.data.message;
@@ -143,23 +145,36 @@ const initializeCategorySuggestions = () => {
   });
 };
 
-const loadExpenses = async () => {
+const loadExpenses = async (page = currentExpensePage) => {
   const list = document.getElementById("expense-list");
   const message = document.getElementById("expense-message");
+  const pageStatus = document.getElementById("expense-page-status");
+  const previousButton = document.getElementById("expense-previous-page");
+  const nextButton = document.getElementById("expense-next-page");
 
   try {
     const token = localStorage.getItem("token");
 
-    const response = await axios.get("/expense", {
+    const response = await axios.get(`/expense?page=${page}`, {
       headers: { authorization: token },
     });
 
     const expenses = response.data.expenses;
+    const pagination = response.data.pagination;
+    currentExpensePage = pagination.page;
     list.textContent = "";
 
     expenses.forEach((expense, index) => {
-      addExpenseItem(list, expense, index + 1);
+      const expenseNumber =
+        (pagination.page - 1) * pagination.pageSize + index + 1;
+      addExpenseItem(list, expense, expenseNumber);
     });
+
+    pageStatus.textContent =
+      `Page ${pagination.page} of ${Math.max(pagination.totalPages, 1)} ` +
+      `(${pagination.totalExpenses} expenses)`;
+    previousButton.disabled = pagination.page <= 1;
+    nextButton.disabled = pagination.page >= pagination.totalPages;
   } catch (error) {
     console.error("Could not load expenses:", error);
     message.textContent =
@@ -171,6 +186,12 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeCategorySuggestions();
 
   if (document.getElementById("expense-list")) {
+    document
+      .getElementById("expense-previous-page")
+      .addEventListener("click", () => loadExpenses(currentExpensePage - 1));
+    document
+      .getElementById("expense-next-page")
+      .addEventListener("click", () => loadExpenses(currentExpensePage + 1));
     loadExpenses();
   }
 });
