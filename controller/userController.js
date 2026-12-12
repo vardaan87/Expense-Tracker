@@ -82,7 +82,7 @@ const forgotPassword = async (req, res) => {
       const resetRequest = await ForgotPasswordRequest.create({
         userId: user.id,
       });
-      const appUrl = "http://localhost:3000";
+      const appUrl = "http://54.206.108.233/";
       const resetUrl = `${appUrl}/password/resetpassword/${resetRequest.id}`;
 
       const brevo = getBrevoClient();

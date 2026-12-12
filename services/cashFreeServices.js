@@ -28,7 +28,7 @@ const createOrder = async (
       customer_phone: customerPhone,
     },
     order_meta: {
-      return_url: `http://localhost:3000/expense.html?payment_order=${encodeURIComponent(orderId)}`,
+      return_url: `http://54.206.108.233/expense.html?payment_order=${encodeURIComponent(orderId)}`,
       payment_methods: "ccc,upi,nb",
     },
   };
