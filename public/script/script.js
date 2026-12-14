@@ -14,7 +14,6 @@ const handleSignup = async (event) => {
     const response = await axios.post("/user/signup", user);
     if (response.data.success) {
       localStorage.setItem("token", response.data.token);
-      alert(response.data.message);
       event.target.reset();
       window.location.href = "/expense.html";
     } else {
