@@ -101,6 +101,13 @@ body {
   min-width: 0;
 }
 
+.expense-column {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 16px;
+}
+
 .expense-form {
   gap: 0;
   padding: 24px;
@@ -225,7 +232,6 @@ body {
 }
 
 .leaderboard-panel {
-  grid-column: 1;
   padding: 24px;
 }
 
@@ -962,18 +968,6 @@ dialog.premium-dialog[open] {
   .expense-intro {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .expenses-panel {
-    order: 1;
-  }
-
-  .expense-form {
-    order: 2;
-  }
-
-  .leaderboard-panel {
-    order: 3;
   }
 
   .financial-report-page {
