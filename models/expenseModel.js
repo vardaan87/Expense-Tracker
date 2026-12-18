@@ -16,6 +16,7 @@ const Expense = sequelize.define("Expense", {
       "Salary",
       "Bills",
       "Shopping",
+      "Entertainment",
       "Travel",
       "Other",
     ),
