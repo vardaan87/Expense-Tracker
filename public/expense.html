@@ -20,27 +20,73 @@
       </button>
     </div>
     <main class="expense-page expense-layout">
-      <div class="expense-column">
-        <form onsubmit="handleExpenseSubmit(event)" class="form-container">
-          <h1>Add an Expense</h1>
-          <label for="amount">Amount:</label>
-          <input
-            type="number"
-            id="amount"
-            name="amount"
-            min="0"
-            placeholder="0.00"
-            required
-          />
+      <header class="expense-intro">
+        <div>
+          <p class="expense-eyebrow">YOUR MONEY, MADE CLEARER</p>
+          <h1>Understand where your money goes.</h1>
+          <p class="expense-intro-copy">
+            Track everyday spending, organize it by category, and keep your
+            expenses in one place.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="leaderboard-toggle"
+          id="leaderboard-toggle"
+          aria-expanded="false"
+          aria-controls="leaderboard-panel"
+        >
+          View leaderboard
+        </button>
+      </header>
+
+      <form
+        onsubmit="handleExpenseSubmit(event)"
+        class="form-container expense-form"
+      >
+        <h2>Add an expense</h2>
+        <p class="expense-form-copy">
+          Record a purchase to keep your spending up to date.
+        </p>
+        <div class="expense-form-row">
+          <div class="expense-field">
+            <label for="amount">Amount:</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="0"
+              placeholder="0.00"
+              required
+            />
+          </div>
+          <div class="expense-field">
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Food">Food</option>
+              <option value="Petrol">Petrol</option>
+              <option value="Salary">Salary</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Travel">Travel</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="expense-field">
           <label for="description">Description:</label>
           <textarea
             id="description"
             name="description"
-            rows="3"
+            rows="2"
             placeholder="What was this expense for?"
             required
           ></textarea>
-          <label for="note">Note (optional):</label>
+        </div>
+        <details class="expense-note-details">
+          <summary>Add a note (optional)</summary>
           <input
             type="text"
             id="note"
@@ -48,29 +94,34 @@
             maxlength="255"
             placeholder="Add a short comment"
           />
-          <label for="category">Category:</label>
-          <select id="category" name="category" required>
-            <option value="" disabled selected>Select a category</option>
-            <option value="Food">Food</option>
-            <option value="Petrol">Petrol</option>
-            <option value="Salary">Salary</option>
-            <option value="Bills">Bills</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Travel">Travel</option>
-            <option value="Entertainment">Entertainment</option>
-            <option value="Other">Other</option>
-          </select>
-          <p
-            id="category-suggestion-status"
-            class="category-suggestion-status"
-            aria-live="polite"
-          ></p>
-          <button type="submit" class="btn">Add Expense</button>
-          <p id="expense-message" class="form-text" aria-live="polite"></p>
-        </form>
+        </details>
+        <p
+          id="category-suggestion-status"
+          class="category-suggestion-status"
+          aria-live="polite"
+        ></p>
+        <button type="submit" class="btn">Add expense</button>
+        <p id="expense-message" class="form-text" aria-live="polite"></p>
+      </form>
 
-        <section class="form-container expenses-panel">
-          <h2>My Expenses</h2>
+      <section class="form-container expenses-panel">
+        <div class="expenses-heading">
+          <div>
+            <h2>Recent expenses</h2>
+            <p>Review and manage your latest spending.</p>
+          </div>
+          <span class="expenses-heading-icon" aria-hidden="true">INR</span>
+        </div>
+        <p id="expenses-empty-message" class="expenses-empty-message" hidden>
+          No expenses yet. Add your first expense to start tracking.
+        </p>
+        <p
+          id="expenses-load-message"
+          class="expenses-load-message form-text"
+          aria-live="polite"
+          hidden
+        ></p>
+        <div id="expense-table" hidden>
           <div class="expense-list-header" aria-hidden="true">
             <span>No.</span>
             <span>Category</span>
@@ -96,16 +147,32 @@
             <span id="expense-page-status" aria-live="polite"></span>
             <button type="button" id="expense-next-page" disabled>Next</button>
           </nav>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <aside class="form-container leaderboard-panel">
-        <h2>Expense Leaderboard</h2>
-        <p id="leaderboard-message" class="form-text" aria-live="polite">
-          Loading leaderboard...
-        </p>
+      <section
+        class="form-container leaderboard-panel"
+        id="leaderboard-panel"
+        aria-labelledby="leaderboard-title"
+        hidden
+      >
+        <div class="leaderboard-heading">
+          <div>
+            <h2 id="leaderboard-title">Expense leaderboard</h2>
+            <p>See how your spending compares with other members.</p>
+          </div>
+          <button
+            type="button"
+            class="leaderboard-upgrade-btn"
+            id="leaderboard-upgrade"
+            hidden
+          >
+            Unlock with Premium
+          </button>
+        </div>
+        <p id="leaderboard-message" class="form-text" aria-live="polite"></p>
         <ol id="leaderboard-list" class="leaderboard-list"></ol>
-      </aside>
+      </section>
     </main>
     <dialog
       id="premium-dialog"

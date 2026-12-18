@@ -158,7 +158,7 @@ const initializeCategorySuggestions = () => {
 
 const loadExpenses = async (page = currentExpensePage) => {
   const list = document.getElementById("expense-list");
-  const message = document.getElementById("expense-message");
+  const loadMessage = document.getElementById("expenses-load-message");
   const pageStatus = document.getElementById("expense-page-status");
   const previousButton = document.getElementById("expense-previous-page");
   const nextButton = document.getElementById("expense-next-page");
@@ -179,7 +179,12 @@ const loadExpenses = async (page = currentExpensePage) => {
     const expenses = response.data.expenses;
     const pagination = response.data.pagination;
     currentExpensePage = pagination.page;
+    loadMessage.hidden = true;
+    loadMessage.textContent = "";
     list.textContent = "";
+    document.getElementById("expense-table").hidden = expenses.length === 0;
+    document.getElementById("expenses-empty-message").hidden =
+      expenses.length !== 0;
 
     expenses.forEach((expense, index) => {
       const expenseNumber =
@@ -198,8 +203,11 @@ const loadExpenses = async (page = currentExpensePage) => {
     }
 
     console.error("Could not load expenses:", error);
-    message.textContent =
+    document.getElementById("expense-table").hidden = true;
+    document.getElementById("expenses-empty-message").hidden = true;
+    loadMessage.textContent =
       error.response?.data?.message || "Could not load expenses.";
+    loadMessage.hidden = false;
   }
 };
 

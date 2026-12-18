@@ -1,12 +1,17 @@
 const leaderboardList = document.getElementById("leaderboard-list");
 const leaderboardMessage = document.getElementById("leaderboard-message");
+const leaderboardPanel = document.getElementById("leaderboard-panel");
+const leaderboardToggle = document.getElementById("leaderboard-toggle");
+const leaderboardUpgrade = document.getElementById("leaderboard-upgrade");
 let hasLeaderboardAccess = false;
+let isLeaderboardOpen = false;
 
 const loadLeaderboard = async () => {
+  leaderboardList.textContent = "";
+  leaderboardUpgrade.hidden = true;
   const token = localStorage.getItem("token");
   if (!token) {
-    leaderboardList.textContent = "";
-    leaderboardMessage.textContent = "Log in to view the Premium leaderboard.";
+    leaderboardMessage.textContent = "Log in to view the leaderboard.";
     return;
   }
 
@@ -44,20 +49,44 @@ const loadLeaderboard = async () => {
 
     leaderboardMessage.textContent = "";
   } catch (error) {
-    console.error("Could not load Premium leaderboard:", error);
     hasLeaderboardAccess = false;
     leaderboardList.textContent = "";
+    if (error.response?.status === 403) {
+      leaderboardMessage.textContent =
+        "The leaderboard is available to Premium members.";
+      leaderboardUpgrade.hidden = false;
+      return;
+    }
+
+    console.error("Could not load Premium leaderboard:", error);
     leaderboardMessage.textContent =
-      error.response?.status === 403
-        ? "Premium membership is required to view the leaderboard."
-        : error.response?.data?.message || "Could not load leaderboard.";
+      error.response?.data?.message || "Could not load leaderboard.";
   }
 };
 
-window.addEventListener("premium-status-changed", loadLeaderboard);
-window.addEventListener("expense-data-changed", () => {
-  if (hasLeaderboardAccess) {
+leaderboardToggle.addEventListener("click", () => {
+  isLeaderboardOpen = !isLeaderboardOpen;
+  leaderboardPanel.hidden = !isLeaderboardOpen;
+  leaderboardToggle.setAttribute("aria-expanded", String(isLeaderboardOpen));
+  leaderboardToggle.textContent = isLeaderboardOpen
+    ? "Hide leaderboard"
+    : "View leaderboard";
+  if (isLeaderboardOpen) {
     loadLeaderboard();
   }
 });
-loadLeaderboard();
+
+leaderboardUpgrade.addEventListener("click", () => {
+  document.getElementById("premium-trigger").click();
+});
+
+window.addEventListener("premium-status-changed", () => {
+  if (isLeaderboardOpen) {
+    loadLeaderboard();
+  }
+});
+window.addEventListener("expense-data-changed", () => {
+  if (isLeaderboardOpen && hasLeaderboardAccess) {
+    loadLeaderboard();
+  }
+});

@@ -38,30 +38,199 @@ body {
 
 .expense-page.expense-layout {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1240px;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
-  gap: 20px;
+  gap: 16px;
   padding: 92px 20px 30px;
 }
 
-.expense-column {
-  display: grid;
-  min-width: 0;
-  gap: 20px;
+.expense-intro {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 4px 2px 8px;
 }
 
-.expense-column .form-container,
+.expense-eyebrow {
+  margin-bottom: 8px;
+  color: #438e89;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.expense-intro h1 {
+  color: #263648;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.15;
+}
+
+.expense-intro-copy {
+  max-width: 620px;
+  margin-top: 8px;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.leaderboard-toggle,
+.leaderboard-upgrade-btn {
+  padding: 10px 14px;
+  border: 1px solid #438e89;
+  border-radius: 7px;
+  background: #fff;
+  color: #337672;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.leaderboard-toggle:hover,
+.leaderboard-upgrade-btn:hover {
+  background: #f0f8f7;
+}
+
+.expense-form,
+.expenses-panel,
 .leaderboard-panel {
   min-width: 0;
 }
 
-.expenses-panel h2,
-.leaderboard-panel h2 {
-  margin-bottom: 12px;
-  color: #333;
-  font-size: 22px;
+.expense-form {
+  gap: 0;
+  padding: 24px;
+}
+
+.expense-form h2,
+.expenses-heading h2,
+.leaderboard-heading h2 {
+  color: #263648;
+  font-size: 21px;
+}
+
+.expense-form-copy,
+.expenses-heading p,
+.leaderboard-heading p {
+  margin-top: 6px;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.expense-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.expense-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.expense-form .expense-field label {
+  margin-bottom: 6px;
+}
+
+.expense-form .expense-field input,
+.expense-form .expense-field select,
+.expense-form .expense-field textarea {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+}
+
+.expense-note-details {
+  margin: 0 0 14px;
+  color: #5265d4;
+  font-size: 13px;
+}
+
+.expense-note-details summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.expense-note-details input {
+  margin: 12px 0 0;
+}
+
+.expense-form .category-suggestion-status {
+  min-height: 0;
+  margin: 0 0 12px;
+}
+
+.expense-form .category-suggestion-status:empty,
+.expense-form .form-text:empty {
+  display: none;
+}
+
+.expense-form .btn {
+  padding: 11px;
+}
+
+.expenses-panel {
+  padding: 24px;
+}
+
+.expenses-heading,
+.leaderboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.expenses-heading {
+  margin-bottom: 14px;
+}
+
+.expenses-heading-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #e7f3f1;
+  color: #337672;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.expenses-empty-message {
+  padding: 28px 16px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.expenses-empty-message[hidden],
+#expense-table[hidden],
+.leaderboard-panel[hidden] {
+  display: none;
+}
+
+#expense-table {
+  max-height: 410px;
+  overflow: auto;
+}
+
+.leaderboard-panel {
+  grid-column: 1 / -1;
+  padding: 24px;
+}
+
+.leaderboard-list {
+  max-width: 680px;
 }
 
 .expense-list-header,
@@ -778,12 +947,42 @@ dialog.premium-dialog[open] {
     grid-template-columns: 1fr;
   }
 
+  .expense-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expenses-panel {
+    order: 1;
+  }
+
+  .expense-form {
+    order: 2;
+  }
+
+  .leaderboard-panel {
+    order: 3;
+  }
+
   .financial-report-page {
     max-width: 560px;
   }
 }
 
 @media (max-width: 480px) {
+  .expense-intro {
+    gap: 14px;
+  }
+
+  .expense-intro-copy {
+    font-size: 14px;
+  }
+
+  .expense-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
   .expense-list-header,
   .expense-item {
     grid-template-columns: 26px 52px minmax(60px, 1fr) 74px 54px;
