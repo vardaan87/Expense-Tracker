@@ -107,7 +107,7 @@ const handleDeleteExpense = async (expenseId) => {
 };
 
 const initializeCategorySuggestions = () => {
-  const form = document.querySelector(".expense-column form");
+  const form = document.querySelector(".expense-form");
   const descriptionInput = document.getElementById("description");
   const categoryInput = document.getElementById("category");
   const status = document.getElementById("category-suggestion-status");

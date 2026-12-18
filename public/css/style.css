@@ -525,10 +525,16 @@ dialog.premium-dialog[open] {
 }
 
 .category-suggestion-status {
-  min-height: 18px;
-  margin: -12px 0 16px;
-  color: #666;
+  min-height: 0;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #b8dcd7;
+  border-radius: 7px;
+  background: #edf8f6;
+  color: #246963;
   font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .form-container input:focus {
@@ -942,6 +948,12 @@ dialog.premium-dialog[open] {
 }
 
 @media (max-width: 760px) {
+  .top-actions {
+    left: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
   .expense-page.expense-layout {
     max-width: 560px;
     grid-template-columns: 1fr;
