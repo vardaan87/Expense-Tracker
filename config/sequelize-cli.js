@@ -4,8 +4,8 @@ const databaseConfig = {
   username: process.env.DB_USER,
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
-  host: process.env.RDS_ENDPOINT,
-  dialect: process.env.DIALECT,
+  host: "localhost",
+  dialect: "mysql",
   logging: false,
 };
 

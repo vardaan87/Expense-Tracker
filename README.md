@@ -67,7 +67,7 @@ A web-based expense tracker built with Node.js, Express, MySQL, and Sequelize. I
    DB_NAME=your_database_name
    DB_USER=your_database_user
    DB_PASS=your_database_password
-   RDS_ENDPOINT=localhost
+   DB_HOST=localhost
    DIALECT=mysql
    JWT_SECRET_KEY=replace_with_a_long_random_secret
 
@@ -79,7 +79,7 @@ A web-based expense tracker built with Node.js, Express, MySQL, and Sequelize. I
    GEMINI_MODEL=gemini-3.6-flash
    ```
 
-   `RDS_ENDPOINT` can be a local MySQL host or your database server's hostname. `GEMINI_MODEL` is optional; the application defaults to `gemini-3.6-flash`. Brevo settings are needed for password-reset email. Gemini settings are needed for category suggestions.
+   `DB_HOST` is the MySQL server host and defaults to `localhost` for a local MySQL installation. `GEMINI_MODEL` is optional; the application defaults to `gemini-3.6-flash`. Brevo settings are needed for password-reset email. Gemini settings are needed for category suggestions.
 
 3. Start the server:
 
@@ -115,7 +115,7 @@ All paths below are relative to the app origin. Protected endpoints require a va
 - The payment integration currently uses Cashfree's **sandbox** environment and test credentials in `services/cashFreeServices.js`. Configure production credentials securely and switch to the appropriate Cashfree environment before accepting live payments.
 - The Cashfree return URL and password-reset email base URL are currently set in `services/cashFreeServices.js` and `controller/userController.js`. Update both to the public origin used by your deployment. Cashfree must be able to reach the return URL.
 - Keep `.env`, API keys, JWT secrets, and production credentials out of source control. `.env` is ignored by Git.
-- The database connection is configured through `DB_NAME`, `DB_USER`, `DB_PASS`, `RDS_ENDPOINT`, and `DIALECT`.
+- The database connection is configured through `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_HOST`, and `DIALECT`. `DB_HOST` defaults to `localhost`.
 - The project includes a Sequelize migration for adding the optional expense note column. Migration commands are `npm run db:migrate` and `npm run db:migrate:undo`.
 
 ## Jenkins deployment

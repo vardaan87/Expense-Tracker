@@ -37,7 +37,6 @@ const handleLogin = async (event) => {
 
     if (response.data.success) {
       localStorage.setItem("token", response.data.token);
-      alert(response.data.message);
       window.location.href = "/expense.html";
     } else {
       alert(response.data.message);
